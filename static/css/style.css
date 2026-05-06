@@ -128,6 +128,49 @@ select {
   box-shadow: 0 0 14px var(--accent-glow);
 }
 
+.login-submit {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(280px, calc(100% - 32px));
+  margin-top: 0;
+  transform: translateX(-50%);
+  transition:
+    left 0.35s ease,
+    top 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
+  z-index: 5;
+}
+
+.login-submit.is-ready {
+  left: 50%;
+  transform: translateX(-50%) scale(1);
+}
+
+.login-submit.is-escaping {
+  transform: scale(1.02);
+}
+
+.login-warning {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: min(100%, 460px);
+  transform: translateX(-50%);
+  text-align: center;
+  color: #ffd166;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.login-warning.is-visible {
+  opacity: 1;
+}
+
 /* Bouton login dans le header */
 .login {
   position: absolute;
@@ -214,6 +257,12 @@ select {
   justify-content: center;
 }
 
+.auth-stage {
+  position: relative;
+  width: min(100%, 920px);
+  min-height: 620px;
+}
+
 /* Carte formulaire */
 .auth-card {
   width: 100%;
@@ -223,6 +272,7 @@ select {
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  margin: 0 auto;
 }
 
 .auth-title {
@@ -657,6 +707,10 @@ input.error {
     padding: 30px 14px;
   }
 
+  .auth-stage {
+    min-height: auto;
+  }
+
   .auth-card {
     padding: 24px 18px;
     border-radius: 14px;
@@ -675,6 +729,28 @@ input.error {
   .btn-primary {
     padding: 13px;
     font-size: 15px;
+  }
+
+  .login-submit {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+    transform: none;
+  }
+
+  .login-submit.is-ready,
+  .login-submit.is-escaping {
+    left: auto;
+    top: auto;
+    transform: none;
+  }
+
+  .login-warning {
+    position: static;
+    width: 100%;
+    margin-top: 12px;
+    transform: none;
+    font-size: 14px;
   }
 
   .error-title {
